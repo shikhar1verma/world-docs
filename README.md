@@ -23,6 +23,7 @@ and the full doc set rebuilds locally.
 | `hermes` | github.com/NousResearch/hermes-agent | git clone (`sidebars.ts`) | ~350 |
 | `openai-api` | developers.openai.com/api | HTTP (`llms.txt` index + `.md` twins) | ~380 |
 | `openclaw` | github.com/openclaw/openclaw | git clone (`docs.json`) | ~685 |
+| `openmetadata` | docs.open-metadata.org (github.com/open-metadata/docs-om) | HTTP (`docs.json` nav + `.md` twins) | ~1140 |
 | `openspec` | github.com/Fission-AI/OpenSpec (openspec.dev/docs) | git clone (`docs.sync.config.mjs`) | ~20 |
 
 \* approximate; the whole point is that a refresh pulls whatever is current.
@@ -77,7 +78,7 @@ src/
   wd.py                 the CLI
   refresh_all.py        shim -> wd refresh
   verify_all.py         shim -> wd verify
-  common/               shared, stdlib-only helpers (http, llms_txt, layout, git, verify)
+  common/               shared, stdlib-only helpers (http, llms_txt, mintlify, layout, git, verify)
   sources/<source>/     fetch.py + refresh.py + verify.py + README.md (extraction note)
 docs/<source>/          generated output (gitignored)
 ._temp/<source>/        raw fetch cache / shallow clones (gitignored)

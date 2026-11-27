@@ -30,6 +30,7 @@ After a build, docs live under `docs/<source>/`:
 | `hermes` | `docs/hermes/` | Hermes agent framework |
 | `openai-api` | `docs/openai-api/` | OpenAI API (chat, assistants, realtime, …) |
 | `openclaw` | `docs/openclaw/` | OpenClaw gateway |
+| `openmetadata` | `docs/openmetadata/` | OpenMetadata data catalog & governance platform (docs.open-metadata.org, latest version) |
 | `openspec` | `docs/openspec/` | OpenSpec spec-driven development CLI (openspec.dev) |
 
 Conventions when reading:
@@ -67,8 +68,8 @@ under `src/sources/<source>/`, each calling the shared helpers in `src/common/`:
 
 1. **`fetch.py` → `fetch()`** — the "clone" step. Pull the raw upstream into
    `._temp/<source>/`. Two mechanisms in use:
-   - *HTTP*: download an `llms.txt`/`nav.json` index + each page's `.md` twin
-     (`claude-code`, `codex`, `grok`, `openai-api`).
+   - *HTTP*: download an `llms.txt`/`nav.json`/`docs.json` index + each page's
+     `.md` twin (`claude-code`, `codex`, `grok`, `openai-api`, `openmetadata`).
    - *git*: shallow `git clone --depth=1` of the docs repo (`hermes`, `openclaw`,
      `openspec`).
 2. **`refresh.py` → `refresh()`** — the "layout" step. Read the nav index, build
@@ -88,7 +89,7 @@ src/
   refresh_all.py      shim -> wd refresh
   verify_all.py       shim -> wd verify
   common/             shared, stdlib-only helpers
-    paths.py  http.py  llms_txt.py  layout.py  gitsource.py  verify.py
+    paths.py  http.py  llms_txt.py  mintlify.py  layout.py  gitsource.py  verify.py
   sources/<source>/   fetch.py  refresh.py  verify.py  README.md
 docs/<source>/        generated output (gitignored)
 ._temp/<source>/      raw fetch cache / shallow clones (gitignored)

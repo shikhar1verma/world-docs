@@ -31,14 +31,15 @@ After a build, docs live under `docs/<source>/`:
 | `openai-api` | `docs/openai-api/` | OpenAI API (chat, assistants, realtime, …) |
 | `openclaw` | `docs/openclaw/` | OpenClaw gateway |
 | `openmetadata` | `docs/openmetadata/` | OpenMetadata data catalog & governance platform (docs.open-metadata.org, latest version) |
+| `openshot` | `docs/openshot/` | OpenShot Video Editor user guide (openshot.org/files/user-guide; includes the command line for AI agents) |
 | `openspec` | `docs/openspec/` | OpenSpec spec-driven development CLI (openspec.dev) |
 
 Conventions when reading:
 - Folders and files carry a `NN-` numeric prefix that mirrors the **upstream
   sidebar order** — read them in numeric order for the intended flow.
 - Each source keeps its **nav/ordering reference** at its docs root
-  (`nav.json`, `llms.txt`, `sidebars.ts`, `docs.json`, or
-  `docs.sync.config.mjs`) — a good map of the set.
+  (`nav.json`, `llms.txt`, `sidebars.ts`, `docs.json`,
+  `docs.sync.config.mjs`, or `index.rst`) — a good map of the set.
 - Grep is your friend: `grep -ri "prompt caching" docs/claude-code/`.
 
 If `docs/<source>/` is missing, it just hasn't been built yet — run
@@ -71,7 +72,8 @@ under `src/sources/<source>/`, each calling the shared helpers in `src/common/`:
    - *HTTP*: download an `llms.txt`/`nav.json`/`docs.json` index + each page's
      `.md` twin (`claude-code`, `codex`, `grok`, `openai-api`, `openmetadata`).
    - *git*: shallow `git clone --depth=1` of the docs repo (`hermes`, `openclaw`,
-     `openspec`).
+     `openshot`, `openspec`). `openshot` is reStructuredText, converted to
+     Markdown by its own stdlib `rst2md.py`.
 2. **`refresh.py` → `refresh()`** — the "layout" step. Read the nav index, build
    an ordered plan, wipe `docs/<source>/`, and copy pages in with `NN-` prefixes.
 3. **`verify.py` → `verify()`** — the "self-heal detector". Assert the output is

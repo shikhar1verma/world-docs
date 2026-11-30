@@ -24,6 +24,7 @@ and the full doc set rebuilds locally.
 | `openai-api` | developers.openai.com/api | HTTP (`llms.txt` index + `.md` twins) | ~380 |
 | `openclaw` | github.com/openclaw/openclaw | git clone (`docs.json`) | ~685 |
 | `openmetadata` | docs.open-metadata.org (github.com/open-metadata/docs-om) | HTTP (`docs.json` nav + `.md` twins) | ~1140 |
+| `openshot` | github.com/OpenShot/openshot-qt (openshot.org/files/user-guide) | git clone (`doc/index.rst` toctree; reStructuredText converted to Markdown) | ~28 |
 | `openspec` | github.com/Fission-AI/OpenSpec (openspec.dev/docs) | git clone (`docs.sync.config.mjs`) | ~20 |
 
 \* approximate; the whole point is that a refresh pulls whatever is current.
@@ -43,7 +44,7 @@ wd list                   # see what's built
 ```
 
 No install needed if you prefer: `python src/refresh_all.py` does the same as
-`wd refresh`. Requires **Python 3.9+** and `git` (for the three git-based sources).
+`wd refresh`. Requires **Python 3.9+** and `git` (for the four git-based sources).
 
 ## The `wd` command
 
